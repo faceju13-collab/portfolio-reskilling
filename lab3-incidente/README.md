@@ -88,7 +88,7 @@ Becoming mindful
 2026-11-30T00:13:23.167709+00:00 thm-vm kernel: Yama: becoming mindful
 
 
-### 2.4. Linha temporal dos eventos
+### 2.3. Linha temporal dos eventos
 13/08/2025	13:41:48	O kernel iniciou os módulos de segurança LSM (Linux Security Modules), incluindo AppArmor, Yama, Landlock e outros mecanismos de proteção.
 13/08/2025	13:41:48	O mecanismo de segurança Yama foi inicializado, conforme indicado pela mensagem Yama: becoming mindful.
 13/08/2025	13:57:19	O kernel voltou a registar a inicialização dos módulos de segurança LSM.
