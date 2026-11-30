@@ -25,7 +25,9 @@ Durante a análise, foram identificadas as seguintes ocorrências:
 - Atribuição de privilégios administrativos: às 18:04:29, o utilizador xerxes foi adicionado ao grupo sudo, passando a dispor de privilégios administrativos.
 - Possível persistência através de SSH: foram identificadas chaves no ficheiro authorized_keys das contas ubuntu e root, cuja legitimidade deverá ser confirmada.
 - Atividade de reconhecimento Web: os registos do Apache revelaram ocorrências associadas a ferramentas como DirBuster, Nmap NSE e cURL, sugerindo atividades de reconhecimento e exploração automatizada.
-3. Avaliação do risco
+  
+ Avaliação do risco
+
 Os acontecimentos identificados apresentam indícios relevantes de possível comprometimento da máquina, sobretudo pela combinação de tentativas de autenticação SSH, criação de uma nova conta e atribuição de privilégios administrativos.
 
 A criação da conta xerxes e a sua inclusão no grupo sudo constituem os eventos de maior relevância para a investigação, uma vez que podem representar uma tentativa de estabelecer acesso persistente e obter controlo administrativo sobre o sistema.
