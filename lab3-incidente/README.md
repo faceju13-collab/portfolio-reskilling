@@ -210,11 +210,11 @@ Tipo	                   |    Valor	                             |   Onde foi enc
 
 IP                       | 10.14.94.82                           | /var/log/auth.log          | Realizou várias tentativas falhadas de autenticação SSH, incluindo tentativas de acesso às contas
 
-Util. alvo               | Utilizador alvo / criado              | /var/log/auth.log          |  Foram registadas tentativas de autenticação falhadas. As contas foram identificadas como utilizadores inválidos.
+Util. alvo               | Utilizador criado                     | /var/log/auth.log          |  Foram registadas tentativas de autenticação falhadas. As contas foram identificadas como utilizadores inválidos.
 
 Utilizador criado       |  xerxes (UID 1001; GID 1001)           | /var/log/auth.log          |  Foi criada uma nova conta de utilizador no sistema, com diretório pessoal /home/xerxes e shell /bin/sh 
 
-Escalada de privilégios | xerxes adicionado ao grupo sudo       | /var/log/auth.log          | A atribuição de privilégios administrativos  a uma nova conta pode permitir a execução de comandos com permissões elevadas.
+Escalada de privilégios | xerxes adicionado ao grupo sudo        | /var/log/auth.log          | A atribuição de privilégios administrativos  a uma nova conta pode permitir a execução de comandos com permissões elevadas.
 
 
 ### 4.4 Mapa da Maquina
