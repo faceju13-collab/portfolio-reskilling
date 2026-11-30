@@ -87,8 +87,6 @@ Becoming mindful
 2026-11-30T00:13:23.167704+00:00 thm-vm kernel: LSM: initializing lsm=lockdown,capability,landlock,yama,apparmor,ima,evm
 2026-11-30T00:13:23.167709+00:00 thm-vm kernel: Yama: becoming mindful
 
-### 2.3 Mapa da Maquina
-O atacante entrou pela porta 22/TCP. (sshd), visivel nas falhas de autenticação SSh (ssh2) vindas de 10.14.94.82
 
 ### 2.4. Linha temporal dos eventos
 13/08/2025	13:41:48	O kernel iniciou os módulos de segurança LSM (Linux Security Modules), incluindo AppArmor, Yama, Landlock e outros mecanismos de proteção.
@@ -208,7 +206,11 @@ Util. alvo  criado        Utilizador alvo / criado              /var/log/auth.lo
 Utilizador criado         xerxes (UID 1001; GID 1001)           /var/log/auth.log        Foi criada uma nova conta de utilizador no sistema, com diretório pessoal /home/xerxes e shell /bin/sh 
 
 Escalada de privilégios   xerxes adicionado ao grupo sudo       /var/log/auth.log        A atribuição de privilégios administrativos  a uma nova conta pode permitir a execução de comandos com permissões elevadas.
-                                                                                                                                              
+
+### 4.3 Mapa da Maquina
+O atacante entrou pela porta 22/TCP. (sshd), visivel nas falhas de autenticação SSh (ssh2) vindas de 10.14.94.82
+Outras portas/serviços visíveis nos registos: saída NTP na porta 123/UDP (systemd-timesyncd a tentar contactar servidores Ubuntu com timeout em 2026-11-30).
+Portas abertas adicionais: os trechos colados não mostram a saída de ss -tulpn ou netstat -tulnp.                                                                                                                                             
 -------
 
 ## 5. Reflexão individual
@@ -222,8 +224,8 @@ Encaminhar os logs em tempo real para um servidor de logs centralizado/remoto (f
 
 Qual medida teria impedido este ataque mais cedo e porquê:
 Se o SSH com chaves (em conjunto com a desativação de PasswordAuthentication e PermitRootLogin no) teria travado logo as tentativas de força bruta por palavra-passe na porta 22, porque sem a chave privada correspondente o atacante não consegue autenticar-se. A firewall ajuda a limitar quem alcança a porta (e a detetar/bloquear o IP), enquanto a auditoria permite identificar o que ocorreu e responsabilizar/reconstruir os passos.
-A preencher.
 
+---------
 
 ## 6. Conclusão
 
