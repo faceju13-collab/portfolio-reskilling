@@ -14,7 +14,32 @@
 
 ## 1. Resumo executivo
 
-A preencher após a investigação.
+**Enquadramento do incidente**
+No âmbito da investigação realizada à máquina Linux thm-vm, foram analisados diferentes registos do sistema, nomeadamente os ficheiros de autenticação (auth.log), os registos de atividade Web (access.log), os ficheiros de auditoria e os registos do kernel.
+
+O objetivo foi identificar possíveis tentativas de acesso não autorizado, alterações nas contas de utilizadores, mecanismos de persistência e atividades suspeitas que pudessem comprometer a segurança do sistema.
+2. Principais constatações
+Durante a análise, foram identificadas as seguintes ocorrências:
+- Tentativas de acesso SSH: foram registadas seis tentativas falhadas de autenticação provenientes do endereço IP 10.14.94.82, dirigidas às contas root, admin e support, entre as 15:56:18 e as 15:57:01 de 13/08/2025.
+- Criação de novo utilizador: às 18:04:10 do mesmo dia, foi criada a conta xerxes, com UID 1001 e diretório pessoal /home/xerxes.
+- Atribuição de privilégios administrativos: às 18:04:29, o utilizador xerxes foi adicionado ao grupo sudo, passando a dispor de privilégios administrativos.
+- Possível persistência através de SSH: foram identificadas chaves no ficheiro authorized_keys das contas ubuntu e root, cuja legitimidade deverá ser confirmada.
+- Atividade de reconhecimento Web: os registos do Apache revelaram ocorrências associadas a ferramentas como DirBuster, Nmap NSE e cURL, sugerindo atividades de reconhecimento e exploração automatizada.
+3. Avaliação do risco
+Os acontecimentos identificados apresentam indícios relevantes de possível comprometimento da máquina, sobretudo pela combinação de tentativas de autenticação SSH, criação de uma nova conta e atribuição de privilégios administrativos.
+
+A criação da conta xerxes e a sua inclusão no grupo sudo constituem os eventos de maior relevância para a investigação, uma vez que podem representar uma tentativa de estabelecer acesso persistente e obter controlo administrativo sobre o sistema.
+Contudo, não foi ainda possível estabelecer uma relação causal definitiva entre o IP 10.14.94.82, as tentativas de autenticação e a criação da conta xerxes.
+
+
+**Recomendações**
+Recomenda-se a adoção das seguintes medidas:
+1. Investigar a origem e a legitimidade do endereço IP 10.14.94.82.
+2. Verificar a legitimidade da conta xerxes e avaliar a necessidade de manter os seus privilégios administrativos.
+3. Analisar as chaves SSH existentes nos ficheiros authorized_keys das contas ubuntu e root.
+4. Rever os registos de auditoria (auditd) para identificar processos executados, ficheiros acedidos e possíveis transferências de ferramentas.
+5. Reforçar a segurança do serviço SSH, restringindo o acesso e desativando métodos de autenticação desnecessários.
+6. Monitorizar continuamente os registos de autenticação, sistema e atividade Web.
 
 ## 2. Formato de Registo
 
@@ -190,13 +215,20 @@ Escalada de privilégios   xerxes adicionado ao grupo sudo       /var/log/auth.l
 
 Se o auth.log tivesse sido apagado:
 
-Outros livros ou sinais: o diário do sistema via journalctl (que guarda entradas do systemd e serviços mesmo quando um ficheiro de texto é removido ou alterado), os registos de sessão wtmp e btmp (consultados com last e lastb), /var/log/syslog, /var/log/audit/audit.log (se o auditd estiver ativo), o histórico de comandos dos utilizadores (~/.bash_history), as marcas temporais e alterações em /etc/passwd, /etc/group e /etc/sudoers, bem como /var/log/apt/history.log e /var/log/dpkg.log.
+O auth.log deveria ser apagado para outros livros ou sinais, como, o diário do sistema via journalctl (que guarda entradas do systemd e serviços mesmo quando um ficheiro de texto é removido ou alterado), os registos de sessão wtmp e btmp (consultados com last e lastb), /var/log/syslog, /var/log/audit/audit.log (se o auditd estiver ativo), o histórico de comandos dos utilizadores (~/.bash_history), as marcas temporais e alterações em /etc/passwd, /etc/group e /etc/sudoers, bem como /var/log/apt/history.log e /var/log/dpkg.log.
 
-O que fazer antes do ataque: encaminhar os logs em tempo real para um servidor de logs centralizado/remoto (fora da máquina comprometida), ativar regras de auditoria com auditd sobre ficheiros sensíveis e restringir permissões dos logs (com rotação e proteção contra apagamento indevido, como atributos de anexação chattr +a onde aplicável).
+O que fazer antes do ataque: 
+Encaminhar os logs em tempo real para um servidor de logs centralizado/remoto (fora da máquina comprometida), ativar regras de auditoria com auditd sobre ficheiros sensíveis e restringir permissões dos logs (com rotação e proteção contra apagamento indevido, como atributos de anexação chattr +a onde aplicável).
+
+Qual medida teria impedido este ataque mais cedo e porquê:
+Se o SSH com chaves (em conjunto com a desativação de PasswordAuthentication e PermitRootLogin no) teria travado logo as tentativas de força bruta por palavra-passe na porta 22, porque sem a chave privada correspondente o atacante não consegue autenticar-se. A firewall ajuda a limitar quem alcança a porta (e a detetar/bloquear o IP), enquanto a auditoria permite identificar o que ocorreu e responsabilizar/reconstruir os passos.
+A preencher.
 
 
 ## 6. Conclusão
-Qual medida teria impedido este ataque mais cedo e porquê:
 
-O SSH com chaves (em conjunto com a desativação de PasswordAuthentication e PermitRootLogin no) teria travado logo as tentativas de força bruta por palavra-passe na porta 22, porque sem a chave privada correspondente o atacante não consegue autenticar-se. A firewall ajuda a limitar quem alcança a porta (e a detetar/bloquear o IP), enquanto a auditoria permite identificar o que ocorreu e responsabilizar/reconstruir os passos.
-A preencher.
+A investigação permitiu identificar vários eventos relevantes para a segurança da máquina Linux thm-vm, incluindo tentativas repetidas de autenticação SSH, criação de uma nova conta de utilizador com privilégios administrativos e indícios de atividade de reconhecimento dos serviços Web.
+
+As evidências recolhidas justificam uma investigação aprofundada, especialmente no que respeita à origem das tentativas de acesso, à legitimidade da conta xerxes e às chaves SSH identificadas.
+
+Embora os registos analisados apontem para um possível comprometimento do sistema, não existem, até ao momento, elementos suficientes para confirmar definitivamente a autoria e a extensão do incidente.
