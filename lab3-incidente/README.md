@@ -188,15 +188,15 @@ THM{note_to_remember}
 /root/.bash_history:4:echo "THM{note_to_remember}" >> notes.txt
 
 ### 4.3 Tabela de IoCs
-Tipo	                       Valor	                               Onde foi encontrado	     Porque é suspeito
+Tipo	                   |    Valor	                            |   Onde foi encontrado	    | Porque é suspeito
 
-IP                        10.14.94.82                           /var/log/auth.log        Realizou várias tentativas falhadas de autenticação SSH, incluindo tentativas de acesso às contas
+IP                       | 10.14.94.82                          | /var/log/auth.log       | Realizou várias tentativas falhadas de autenticação SSH, incluindo tentativas de acesso às contas
 
-Util. alvo  criado        Utilizador alvo / criado              /var/log/auth.log        Foram registadas tentativas de autenticação falhadas. As contas foram identificadas como utilizadores inválidos.
+Util. alvo  criado       | Utilizador alvo / criado             | /var/log/auth.log      |  Foram registadas tentativas de autenticação falhadas. As contas foram identificadas como utilizadores inválidos.
 
-Utilizador criado         xerxes (UID 1001; GID 1001)           /var/log/auth.log        Foi criada uma nova conta de utilizador no sistema, com diretório pessoal /home/xerxes e shell /bin/sh 
+Utilizador criado       |  xerxes (UID 1001; GID 1001)          | /var/log/auth.log      |  Foi criada uma nova conta de utilizador no sistema, com diretório pessoal /home/xerxes e shell /bin/sh 
 
-Escalada de privilégios   xerxes adicionado ao grupo sudo       /var/log/auth.log        A atribuição de privilégios administrativos  a uma nova conta pode permitir a execução de comandos com permissões elevadas.
+Escalada de privilégios  | xerxes adicionado ao grupo sudo      | /var/log/auth.log       | A atribuição de privilégios administrativos  a uma nova conta pode permitir a execução de comandos com permissões elevadas.
 
 ### 4.4 Mapa da Maquina
 O atacante entrou pela porta 22/TCP. (sshd), visivel nas falhas de autenticação SSh (ssh2) vindas de 10.14.94.82
