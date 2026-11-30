@@ -18,6 +18,7 @@
 No âmbito da investigação realizada à máquina Linux thm-vm, foram analisados diferentes registos do sistema, nomeadamente os ficheiros de autenticação (auth.log), os registos de atividade Web (access.log), os ficheiros de auditoria e os registos do kernel.
 
 O objetivo foi identificar possíveis tentativas de acesso não autorizado, alterações nas contas de utilizadores, mecanismos de persistência e atividades suspeitas que pudessem comprometer a segurança do sistema.
+
 Durante a análise, foram identificadas as seguintes ocorrências:
 - Tentativas de acesso SSH: foram registadas seis tentativas falhadas de autenticação provenientes do endereço IP 10.14.94.82, dirigidas às contas root, admin e support, entre as 15:56:18 e as 15:57:01 de 13/08/2025.
 - Criação de novo utilizador: às 18:04:10 do mesmo dia, foi criada a conta xerxes, com UID 1001 e diretório pessoal /home/xerxes.
