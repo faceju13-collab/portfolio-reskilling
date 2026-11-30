@@ -187,7 +187,7 @@ THM{note_to_remember}
 **Ficheiro**
 /root/.bash_history:4:echo "THM{note_to_remember}" >> notes.txt
 
-### Tabela de IoCs
+### 4.3 Tabela de IoCs
 Tipo	                       Valor	                               Onde foi encontrado	     Porque é suspeito
 
 IP                        10.14.94.82                           /var/log/auth.log        Realizou várias tentativas falhadas de autenticação SSH, incluindo tentativas de acesso às contas
