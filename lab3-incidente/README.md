@@ -187,7 +187,7 @@ THM{note_to_remember}
 **Ficheiro**
 /root/.bash_history:4:echo "THM{note_to_remember}" >> notes.txt
 
-**Tabela de IoCs**
+### Tabela de IoCs
 Tipo	                       Valor	                               Onde foi encontrado	     Porque é suspeito
 
 IP                        10.14.94.82                           /var/log/auth.log        Realizou várias tentativas falhadas de autenticação SSH, incluindo tentativas de acesso às contas
@@ -198,7 +198,7 @@ Utilizador criado         xerxes (UID 1001; GID 1001)           /var/log/auth.lo
 
 Escalada de privilégios   xerxes adicionado ao grupo sudo       /var/log/auth.log        A atribuição de privilégios administrativos  a uma nova conta pode permitir a execução de comandos com permissões elevadas.
 
-### 4.3 Mapa da Maquina
+### 4.4 Mapa da Maquina
 O atacante entrou pela porta 22/TCP. (sshd), visivel nas falhas de autenticação SSh (ssh2) vindas de 10.14.94.82
 Outras portas/serviços visíveis nos registos: saída NTP na porta 123/UDP (systemd-timesyncd a tentar contactar servidores Ubuntu com timeout em 2026-11-30).
 Portas abertas adicionais: os trechos colados não mostram a saída de ss -tulpn ou netstat -tulnp.
