@@ -18,7 +18,6 @@
 No âmbito da investigação realizada à máquina Linux thm-vm, foram analisados diferentes registos do sistema, nomeadamente os ficheiros de autenticação (auth.log), os registos de atividade Web (access.log), os ficheiros de auditoria e os registos do kernel.
 
 O objetivo foi identificar possíveis tentativas de acesso não autorizado, alterações nas contas de utilizadores, mecanismos de persistência e atividades suspeitas que pudessem comprometer a segurança do sistema.
-Principais constatações
 Durante a análise, foram identificadas as seguintes ocorrências:
 - Tentativas de acesso SSH: foram registadas seis tentativas falhadas de autenticação provenientes do endereço IP 10.14.94.82, dirigidas às contas root, admin e support, entre as 15:56:18 e as 15:57:01 de 13/08/2025.
 - Criação de novo utilizador: às 18:04:10 do mesmo dia, foi criada a conta xerxes, com UID 1001 e diretório pessoal /home/xerxes.
@@ -33,6 +32,7 @@ Contudo, não foi ainda possível estabelecer uma relação causal definitiva en
 
 
 **Recomendações**
+
 Recomenda-se a adoção das seguintes medidas:
 1. Investigar a origem e a legitimidade do endereço IP 10.14.94.82.
 2. Verificar a legitimidade da conta xerxes e avaliar a necessidade de manter os seus privilégios administrativos.
@@ -70,9 +70,11 @@ ntp.ubuntu.com
 ### 2.2. Qual é a mensagem do kernel proveniente do Yama em /var/log/syslog?
 
 **Comando utilizado**
+
  grep -i "yama" /var/log/syslog
 
 **Resultado**
+
 Becoming mindful
 
 **Ficheiro**
@@ -120,13 +122,16 @@ Data	Hora (UTC)	Evento identificado
 ### 3.1. Que endereço IP falhou o início de sessão em vários utilizadores via SSH?
 
 **Comando utilizado**
+
  grep "sshd.*Failed password" /var/log/auth.log |
  grep "sshd.*Failed password" /var/log/auth.log | awk '{for(i=1;i<=NF;i++){if($i=="for")user=$(i+1);if($i=="from")ip=$(i+1)} print ip, user}' | sort | uniq -c | sort -nr
  
 **Resultado**
+
 10.14.94.82
 
 **Ficheiro**
+
 ubuntu@thm-vm:~$ grep "sshd.*Failed password" /var/log/auth.log
 2025-08-13T15:56:18.903048+00:00 thm-vm sshd[1176]: Failed password for root from 10.14.94.82 port 57696 ssh2
 2025-08-13T15:56:31.754409+00:00 thm-vm sshd[1192]: Failed password for invalid user admin from 10.14.94.82 port 57697 ssh2
@@ -139,12 +144,15 @@ ubuntu@thm-vm:~$ grep "sshd.*Failed password" /var/log/auth.log
 ### 3.2. Que utilizador foi criado e adicionado ao grupo "sudo"?
 
 **Comando utilizado**
+
 grep -E "useradd|adduser|groupadd|usermod|to group sudo" /var/log/auth.log
 
 **Resultado**
+
 name=xerxes
 
 **Ficheiro**
+
 ubuntu@thm-vm:~$ grep -E "useradd|adduser|groupadd|usermod|to group sudo" /var/log/auth.log
 2025-08-13T18:04:10.580438+00:00 thm-vm useradd[1451]: new group: name=xerxes, GID=1001
 2025-08-13T18:04:10.580683+00:00 thm-vm useradd[1451]: new user: name=xerxes, UID=1001, GID=1001, home=/home/xerxes, shell=/bin/sh, from=/dev/pts/1
@@ -158,12 +166,15 @@ ubuntu@thm-vm:~$ grep -E "useradd|adduser|groupadd|usermod|to group sudo" /var/l
 ### 4.1. Que versão do unzip estava instalada no sistema?
 
 **Comando utilizado**
+
  grep -i "unzip" /var/log/apt/history.log /var/log/dpkg.log
 
 **Resultado**
+
 6.0-28ubuntu4.1
 
 **Ficheiro**
+
 /var/log/apt/history.log:Commandline: apt install zip unzip
 /var/log/apt/history.log:Install: zip:amd64 (3.0-13ubuntu0.2), unzip:amd64 (6.0-28ubuntu4.1)
 /var/log/dpkg.log:2025-08-12 16:41:24 install unzip:amd64 <none> 6.0-28ubuntu4.1
@@ -174,20 +185,24 @@ ubuntu@thm-vm:~$ grep -E "useradd|adduser|groupadd|usermod|to group sudo" /var/l
 /var/log/dpkg.log:2025-08-12 16:41:25 status half-configured unzip:amd64 6.0-28ubuntu4.1
 /var/log/dpkg.log:2025-08-12 16:41:25 status installed unzip:amd64 6.0-28ubuntu4.1
 ubuntu@thm-vm:~$
-A preencher.
+
 
 ### 4.2. Qual é a flag que se vê no histórico do bash de um dos utilizadores?
 
 **Comando utilizado**
+
 sudo grep -rn "THM{" /home/*/.bash_history /root/.bash_history 2>/dev/null
 
 **Resultado**
+
 THM{note_to_remember}
 
 **Ficheiro**
+
 /root/.bash_history:4:echo "THM{note_to_remember}" >> notes.txt
 
 ### 4.3 Tabela de IoCs
+
 Tipo	                   |    Valor	                            |   Onde foi encontrado	    | Porque é suspeito
 
 IP                       | 10.14.94.82                          | /var/log/auth.log       | Realizou várias tentativas falhadas de autenticação SSH, incluindo tentativas de acesso às contas
@@ -198,7 +213,9 @@ Utilizador criado       |  xerxes (UID 1001; GID 1001)          | /var/log/auth.
 
 Escalada de privilégios  | xerxes adicionado ao grupo sudo      | /var/log/auth.log       | A atribuição de privilégios administrativos  a uma nova conta pode permitir a execução de comandos com permissões elevadas.
 
+
 ### 4.4 Mapa da Maquina
+
 O atacante entrou pela porta 22/TCP. (sshd), visivel nas falhas de autenticação SSh (ssh2) vindas de 10.14.94.82
 Outras portas/serviços visíveis nos registos: saída NTP na porta 123/UDP (systemd-timesyncd a tentar contactar servidores Ubuntu com timeout em 2026-11-30).
 Portas abertas adicionais: os trechos colados não mostram a saída de ss -tulpn ou netstat -tulnp.
