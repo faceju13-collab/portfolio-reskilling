@@ -135,7 +135,6 @@ ubuntu@thm-vm:~$ grep "sshd.*Failed password" /var/log/auth.log
 2025-08-13T15:56:51.194083+00:00 thm-vm sshd[1194]: Failed password for invalid user support from 10.14.94.82 port 57698 ssh2
 2025-08-13T15:57:01.783976+00:00 thm-vm sshd[1196]: Failed password for root from 10.14.94.82 port 57700 ssh2
  
-A preencher.
 
 ### 3.2. Que utilizador foi criado e adicionado ao grupo "sudo"?
 
@@ -151,11 +150,6 @@ ubuntu@thm-vm:~$ grep -E "useradd|adduser|groupadd|usermod|to group sudo" /var/l
 2025-08-13T18:04:10.580683+00:00 thm-vm useradd[1451]: new user: name=xerxes, UID=1001, GID=1001, home=/home/xerxes, shell=/bin/sh, from=/dev/pts/1
 2025-08-13T18:04:29.425939+00:00 thm-vm usermod[1458]: add 'xerxes' to group 'sudo'
 2025-08-13T18:04:29.426146+00:00 thm-vm usermod[1458]: add 'xerxes' to shadow group 'sudo'
-
-
-### Mapa da Maquina
-
-### 3.3. Linha temporal
 
 -----
 
@@ -182,8 +176,6 @@ ubuntu@thm-vm:~$ grep -E "useradd|adduser|groupadd|usermod|to group sudo" /var/l
 ubuntu@thm-vm:~$
 A preencher.
 
-
-
 ### 4.2. Qual é a flag que se vê no histórico do bash de um dos utilizadores?
 
 **Comando utilizado**
@@ -194,7 +186,6 @@ THM{note_to_remember}
 
 **Ficheiro**
 /root/.bash_history:4:echo "THM{note_to_remember}" >> notes.txt
-
 
 **Tabela de IoCs**
 Tipo	                       Valor	                               Onde foi encontrado	     Porque é suspeito
@@ -210,7 +201,8 @@ Escalada de privilégios   xerxes adicionado ao grupo sudo       /var/log/auth.l
 ### 4.3 Mapa da Maquina
 O atacante entrou pela porta 22/TCP. (sshd), visivel nas falhas de autenticação SSh (ssh2) vindas de 10.14.94.82
 Outras portas/serviços visíveis nos registos: saída NTP na porta 123/UDP (systemd-timesyncd a tentar contactar servidores Ubuntu com timeout em 2026-11-30).
-Portas abertas adicionais: os trechos colados não mostram a saída de ss -tulpn ou netstat -tulnp.                                                                                                                                             
+Portas abertas adicionais: os trechos colados não mostram a saída de ss -tulpn ou netstat -tulnp.
+
 -------
 
 ## 5. Reflexão individual
